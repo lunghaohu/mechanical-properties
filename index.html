@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Search a mechanical properties database for metals, ceramics, and polymers, then open property and stress-strain pop-up views."
+  >
+  <title>Mechanical Properties Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card hero-card-wide">
+      <p class="eyebrow">Mechanical Properties Database</p>
+      <h1>Search a larger materials catalog with Enter-key pop-up workflow.</h1>
+      <p class="intro">
+        Search across metals, ceramics, and polymers. Press <kbd>Enter</kbd> after typing a material to open its
+        mechanical properties, then press <kbd>Enter</kbd> again to move to the stress-strain curve pop-up.
+      </p>
+
+      <label class="search-label" for="material-input">Material Name</label>
+      <div class="search-row">
+        <input
+          id="material-input"
+          class="material-input"
+          type="text"
+          placeholder="Enter a material..."
+          autocomplete="off"
+          aria-describedby="status-text"
+        >
+        <button id="open-button" class="primary-button" type="button">Show Data</button>
+      </div>
+
+      <p id="status-text" class="status-text" aria-live="polite">
+        Ready. The larger searchable catalog is loading.
+      </p>
+
+      <div id="featured-chips" class="chips" aria-label="Featured materials"></div>
+    </section>
+
+    <section class="control-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Browse</p>
+          <h2>Search filters</h2>
+        </div>
+        <p id="database-count" class="count-pill">0 materials</p>
+      </div>
+      <div id="group-filters" class="filter-row" aria-label="Material group filters"></div>
+      <div class="legend-grid">
+        <article class="legend-card">
+          <strong>Enter flow</strong>
+          <p>Search and press Enter for properties, press Enter again for the curve.</p>
+        </article>
+        <article class="legend-card">
+          <strong>Source types</strong>
+          <p>Some entries are exact datasheets and some are MatWeb category averages.</p>
+        </article>
+        <article class="legend-card">
+          <strong>Curve model</strong>
+          <p>Stress-strain charts are representative previews based on the listed material values.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reference-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2>Search results</h2>
+        </div>
+        <p id="active-filter-note" class="filter-note">Showing all groups.</p>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <h3>No local match found</h3>
+        <p>Try a broader keyword or use the MatWeb search link shown in the status line.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="backdrop" class="backdrop hidden"></div>
+
+  <section id="properties-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="properties-title">
+    <div class="modal-head">
+      <div>
+        <p class="modal-tag">Step 1</p>
+        <h2 id="properties-title">Mechanical Properties</h2>
+      </div>
+      <button id="close-properties" class="icon-button" type="button" aria-label="Close properties window">X</button>
+    </div>
+    <div class="modal-body">
+      <p id="properties-subtitle" class="modal-subtitle"></p>
+      <div id="properties-grid" class="properties-grid"></div>
+      <div class="modal-actions">
+        <a id="matweb-link" class="secondary-button" href="https://www.matweb.com/" target="_blank" rel="noreferrer">Open MatWeb Reference</a>
+        <button id="next-modal" class="primary-button" type="button">Show Stress-Strain Curve</button>
+      </div>
+      <p class="modal-hint">Press Enter to close this window and open the stress-strain curve.</p>
+    </div>
+  </section>
+
+  <section id="curve-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="curve-title">
+    <div class="modal-head">
+      <div>
+        <p class="modal-tag">Step 2</p>
+        <h2 id="curve-title">Stress-Strain Curve</h2>
+      </div>
+      <button id="close-curve" class="icon-button" type="button" aria-label="Close curve window">X</button>
+    </div>
+    <div class="modal-body">
+      <p id="curve-subtitle" class="modal-subtitle"></p>
+      <div class="chart-panel">
+        <canvas id="curve-canvas" width="920" height="460" aria-label="Stress strain chart"></canvas>
+      </div>
+      <div class="curve-notes">
+        <p id="curve-description"></p>
+      </div>
+      <p class="modal-hint">Press Enter to close this chart and return to the search box.</p>
+    </div>
+  </section>
+
+  <script src="materials-db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
